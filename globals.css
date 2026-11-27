@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Фон и поверхности */
+  --bg-base: #0D0F14;
+  --bg-elev-1: #12151C;
+  --bg-elev-2: #1A1E27;
+  --bg-elev-3: #232835;
+  --bg-inset: #0A0C10;
+
+  /* Текст */
+  --text-primary: #F2F4F8;
+  --text-secondary: #A8B0BF;
+  --text-muted: #6B7280;
+
+  /* Акцент (красный) и статусы */
+  --accent: #E5342B;
+  --accent-hover: #FF463C;
+  --accent-active: #C2241C;
+  --accent-soft: rgba(229, 52, 43, 0.12);
+  --accent-glow: rgba(229, 52, 43, 0.35);
+
+  --success: #35D07F;
+  --warning: #F5B93E;
+  --info: #4DA3FF;
+
+  /* Линии */
+  --line-subtle: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-accent: rgba(229, 52, 43, 0.5);
+
+  /* Стекло */
+  --glass-bg: rgba(26, 30, 39, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 16px;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* Мягкое свечение фона: красный сверху-слева, синий снизу-справа */
+.bg-noise {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(229, 52, 43, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(77, 163, 255, 0.05) 0%, transparent 45%);
+}
+
+/* Стеклянная панель */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+/* Неоновая обводка активного элемента */
+.neon-ring {
+  box-shadow: 0 0 0 1px var(--line-accent), 0 0 16px var(--accent-glow);
+}
+.neon-ring-hover:hover {
+  box-shadow: 0 0 0 1px var(--line-accent), 0 0 24px var(--accent-glow);
+}
+
+/* Скроллбар */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elev-3); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+::selection { background: var(--accent); color: var(--bg-base); }
+
+/* Отключаем блюр на слабых устройствах */
+@media (prefers-reduced-transparency: reduce) {
+  .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg-elev-1); }
+}
